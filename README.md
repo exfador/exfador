@@ -1,114 +1,84 @@
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/hero-mobile.svg">
-  <img src="./assets/hero.svg" width="100%" alt="exfador. Python-разработчик — Telegram, API, web. COXERHUB.">
-</picture>
+<p align="center">
+  <img src="./assets/hero-cxh.webp" width="100%" alt="exfador · COXERHUB. Механическая лиса с бумажным самолётиком в телеграфной мастерской.">
+</p>
 
-**[Написать в Telegram](https://t.me/exfador)** &nbsp; / &nbsp; [Канал COXERHUB](https://t.me/coxerhub) &nbsp; / &nbsp; [Репозитории](https://github.com/exfador?tab=repositories)
+<p align="center">
+  <strong>Я exfador, Python-разработчик.</strong> Делаю Telegram-ботов, API и плагины для продавцов.
+</p>
 
-<br>
-
-Пишу на **Python**. Делаю ботов, API и инструменты для продавцов на FunPay, Playerok и Starvell. Когда нужен интерфейс — React, Next.js или обычный JavaScript.
-
-Здесь — мои публичные проекты. Разработка на заказ — **[@exfador](https://t.me/exfador)**.
-
-<br>
+<p align="center">
+  <a href="https://t.me/exfador"><img src="./assets/telegram-cxh.svg" alt="Написать в Telegram"></a>
+  <a href="https://t.me/coxerhub"><img src="./assets/channel-cxh.svg" alt="Канал COXERHUB"></a>
+  <a href="https://github.com/exfador?tab=repositories"><img src="./assets/repos-cxh.svg" alt="Репозитории"></a>
+</p>
 
 ## COXERHUB
 
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/ecosystem-mobile.svg">
-  <img src="./assets/ecosystem.svg" width="100%" alt="Три отдельных проекта: CXH FP для FunPay, CXH Playerok и Starvell Bot. Каждый позволяет управлять магазином из Telegram.">
-</picture>
+Покупатель оплатил заказ на площадке. Бот присылает тебе уведомление в Telegram. Прямо в чате можно проверить оплату, выдать товар и ответить покупателю.
 
-### [CXH FP](https://github.com/exfador/cxh-fp)
+![Телеграфная мастерская COXERHUB. Три механизма принимают сообщения, печатают заказы и запечатывают посылки.](./assets/desk-cxh.webp)
 
-**Управление магазином FunPay из Telegram.**
+### [CXH FP](https://github.com/exfador/cxh-fp) для FunPay
 
-Сообщения покупателей, заказы, цены и выдача товаров — в одном боте. Есть плагины, резервные копии и подписанные обновления с откатом. Работает на своём компьютере или сервере.
+Бот работает на твоём компьютере или сервере. В Telegram можно менять цены, настраивать автовыдачу и подключать Python-плагины. Перед публикацией лота бот показывает, сколько заплатит покупатель по СБП и сколько получишь ты.
 
-[Релизы](https://github.com/exfador/cxh-fp/releases) · [Установка на Ubuntu](https://github.com/exfador/install-cxh-fp) · [Канал проекта](https://t.me/funpay_coxerhub)
+**[Скачать релиз](https://github.com/exfador/cxh-fp/releases)** · [Установить на Ubuntu](https://github.com/exfador/install-cxh-fp) · [Новости проекта](https://t.me/funpay_coxerhub)
 
 <details>
-<summary><b>Что внутри CXH FP</b></summary>
+<summary><strong>Обновления и резервные копии</strong></summary>
 
-- Заказы, переписка и шаблоны ответов в Telegram.
-- Лоты, расчёт цены и автоматическая выдача цифровых товаров.
-- Установка Python-плагинов и управление ими из панели.
-- Резервные копии настроек и товаров.
-- Проверка подписи релиза и возврат к предыдущему коду при неудачном обновлении.
-- Windows, Linux, macOS и Docker; русский и английский интерфейс.
+CXH FP проверяет подпись релиза перед установкой. Если обновление не удалось, бот возвращает предыдущую версию кода. Настройки и товары можно сохранить отдельно и восстановить из резервной копии.
 
 </details>
 
----
+### [CXH Playerok](https://github.com/exfador/playerok-api)
 
-### [Playerok](https://github.com/exfador/playerok-api) &nbsp; / &nbsp; [Starvell](https://github.com/exfador/starvell_api)
+Неофициальный Python-клиент получает события по WebSocket. В Telegram можно отвечать на сообщения, вести сделки и заново выставлять проданные лоты. Если результат платного действия неизвестен, бот блокирует повтор до проверки.
 
-Ещё два проекта для управления магазином через Telegram.
+### [Starvell Bot](https://github.com/exfador/starvell_api)
 
-**Playerok** — неофициальный клиент и панель: события по WebSocket, чаты, сделки, автовыдача и поднятие объявлений.
-
-**Starvell** — заказы, ответы покупателям, автобамп и плагины. Интерфейс на русском и английском.
+Бот сообщает о заказах и новых сообщениях. Из чата можно оформить возврат, настроить поднятие лотов и автоматическую выдачу. Есть плагины и интерфейс на русском и английском.
 
 [Канал Playerok](https://t.me/coxerhub_playerok) · [Канал Starvell](https://t.me/starvellapi)
 
-<br>
+## Ещё мои проекты
 
-## Другие проекты
-
-**[Steam Guard Web](https://github.com/exfador/steam-desktop-authenticator-web)**<br>
-Аутентификатор в браузере: 2FA-коды, подтверждения обменов и импорт `.maFile`. Node.js + Express, размещается у себя.
-
-**[Midasbuy API](https://github.com/exfador/midasbuy-api)**<br>
-Документация API для активации кодов и проверки игрока. Ключи доступа, квоты и история запросов.
-
-**[Telegram Gifts](https://github.com/exfador/TG-MARKET-BOT)**<br>
-Каталог подарков, цены в Stars и поиск дешёвых предложений на вторичном рынке Telegram.
+- **[COXERHUB Tools](https://github.com/exfador/coxerhub-tools)** — расширение для FunPay. Показывает аналитику продаж и позволяет редактировать сразу несколько лотов в браузере.
+- **[GPT для отзывов](https://github.com/exfador/fpc-g4f)** — плагин для FunPay Cardinal. Составляет ответ покупателю по тексту отзыва и деталям заказа.
+- **[Telegram Gifts](https://github.com/exfador/TG-MARKET-BOT)** — каталог подарков с ценами в Stars и поиском предложений на вторичном рынке.
+- **[Midasbuy API](https://github.com/exfador/midasbuy-api)** — документация по проверке игрока, активации кодов и истории запросов.
+- **[Steam Guard Web](https://github.com/exfador/steam-desktop-authenticator-web)** — веб-интерфейс для Steam Guard на своём сервере.
 
 <details>
-<summary><b>Небольшие утилиты и плагины</b></summary>
+<summary><strong>Небольшие боты и утилиты</strong></summary>
 
-- [Парсер Habr Freelance и Kwork](https://github.com/exfador/parser-freelance-habr-and-kwork) — сбор заказов с уведомлениями в Telegram.
-- [Активные заказы FunPay](https://github.com/exfador/check_active_orders) — список незакрытых заказов и их идентификаторов.
-- [Proxy checker](https://github.com/exfador/proxy-checker) — многопоточная проверка прокси и удаление дубликатов.
-- [Бот-переводчик](https://github.com/exfador/translate-telegram-bot) — Telegram, перевод и озвучивание текста.
+- [Habr Freelance и Kwork](https://github.com/exfador/parser-freelance-habr-and-kwork) — уведомления о новых заказах в Telegram.
+- [Активные заказы FunPay](https://github.com/exfador/check_active_orders) — список открытых заказов и их идентификаторов.
+- [Бот-переводчик](https://github.com/exfador/translate-telegram-bot) — перевод и озвучивание текста в Telegram.
 
 </details>
-
-<br>
 
 ## С чем работаю
 
-<picture>
-  <source media="(max-width: 600px)" srcset="./assets/toolkit-mobile.svg">
-  <img src="./assets/toolkit.svg" width="100%" alt="Python: asyncio и FastAPI. Telegram: aiogram и Pyrogram. Web: React и Next.js. Данные: PostgreSQL и Redis. Интеграции: httpx и WebSocket. Сервер: Docker и Linux.">
-</picture>
+**Боты и API**　`Python` `asyncio` `aiogram` `FastAPI` `Pydantic` `WebSocket`
 
-<details>
-<summary><b>Полный стек и интеграции</b></summary>
+**Данные**　`PostgreSQL` `SQLAlchemy` `Alembic` `Redis` `SQLite`
 
-| Область | Инструменты |
-| :--- | :--- |
-| Python и API | asyncio, FastAPI, Pydantic, aiohttp, httpx, SQLAlchemy |
-| Telegram | aiogram, Pyrogram, Telethon, Web Apps |
-| Данные | PostgreSQL, SQLite, Redis, Alembic |
-| Интерфейсы | TypeScript, React, Next.js, Vite, Tailwind CSS |
-| Парсинг | Playwright, BeautifulSoup, curl-cffi |
-| Платежи | CryptoBot, YooKassa, FreeKassa |
-| AI | OpenAI, Anthropic, Groq; RAG и tool calling |
-| Развёртывание | Linux, Docker, Nginx, systemd |
+**Интерфейсы**　`TypeScript` `React` `Next.js` `Telegram Web Apps`
 
-Также делаю браузерные расширения на Manifest V3.
+**AI**　`OpenAI` `Anthropic` `Groq` `RAG` `tool calling`
 
-</details>
+**Серверы**　`Linux` `Docker` `Nginx` `systemd`
 
-<br>
+<p align="center">
+  <a href="https://t.me/exfador"><img src="./assets/night-cxh.webp" width="100%" alt="Написать exfador в Telegram. Лиса провожает бумажный самолётик над ночным городом."></a>
+</p>
 
----
+<p align="center">
+  <strong>Нужен бот, плагин или интеграция?</strong><br>
+  <a href="https://t.me/exfador"><strong>Напиши @exfador</strong></a> и расскажи, что сейчас делаешь вручную и что хочешь автоматизировать.
+</p>
 
-**Нужен бот, интеграция или плагин — [пиши](https://t.me/exfador).**<br>
-Пришли описание задачи. Обсудим объём, срок и стоимость.
-
-<a href="https://t.me/exfador"><img src="./assets/contact.svg" width="100%" alt="Написать в Telegram: t.me/exfador"></a>
-
-<sub>UTC+3 · [COXERHUB](https://t.me/coxerhub) · Партнёр: [neversmm.com](https://neversmm.com)</sub>
+<p align="center">
+  <sub>UTC+3 · <a href="https://t.me/coxerhub">COXERHUB</a> · Партнёр — <a href="https://neversmm.com">neversmm.com</a></sub>
+</p>
