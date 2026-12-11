@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero-cxh.webp" width="100%" alt="exfador · COXERHUB. Механическая лиса с бумажным самолётиком в телеграфной мастерской.">
+  <img src="./assets/studio-cxh.webp" width="100%" alt="exfador · COXERHUB. Рабочее место разработчика у окна с видом на ночной город.">
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 Покупатель оплатил заказ на площадке. Бот присылает тебе уведомление в Telegram. Прямо в чате можно проверить оплату, выдать товар и ответить покупателю.
 
-![Телеграфная мастерская COXERHUB. Три механизма принимают сообщения, печатают заказы и запечатывают посылки.](./assets/desk-cxh.webp)
+![Сетевое оборудование в серверной.](./assets/network-cxh.webp)
 
 ### [CXH FP](https://github.com/exfador/cxh-fp) для FunPay
 
@@ -71,7 +71,7 @@ CXH FP проверяет подпись релиза перед установ�
 **Серверы**　`Linux` `Docker` `Nginx` `systemd`
 
 <p align="center">
-  <a href="https://t.me/exfador"><img src="./assets/night-cxh.webp" width="100%" alt="Написать exfador в Telegram. Лиса провожает бумажный самолётик над ночным городом."></a>
+  <a href="https://t.me/exfador"><img src="./assets/city-cxh.webp" width="100%" alt="Написать exfador в Telegram. Бумажный самолётик на подоконнике с видом на вечернюю Москву."></a>
 </p>
 
 <p align="center">
