@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="138" height="36" viewBox="0 0 138 36" role="img">
+  <title>Репозитории</title>
+  <defs>
+    <linearGradient id="plate" x2="0" y2="1">
+      <stop stop-color="#123643"/>
+      <stop offset="1" stop-color="#031720"/>
+    </linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="137" height="35" rx="4" fill="url(#plate)" stroke="#b37c3a"/>
+  <path d="M8 3.5 H130 a4.5 4.5 0 0 0 4.5 4.5 V28 a4.5 4.5 0 0 0 -4.5 4.5 H8 A4.5 4.5 0 0 0 3.5 28 V8 A4.5 4.5 0 0 0 8 3.5 Z" fill="none" stroke="#d99b48" opacity=".8"/>
+  <g fill="#ffe6b7">
+    <path d="M11 15 l2.5 3 -2.5 3 -2.5 -3 Z M127 15 l2.5 3 -2.5 3 -2.5 -3 Z"/>
+    <text x="50%" y="23" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="14">Репозитории</text>
+  </g>
+</svg>
