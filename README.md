@@ -54,7 +54,7 @@ CXH FP проверяет подпись релиза перед установ�
 
 - [Habr Freelance и Kwork](https://github.com/exfador/parser-freelance-habr-and-kwork) — уведомления о новых заказах в Telegram.
 - [Активные заказы FunPay](https://github.com/exfador/check_active_orders) — список открытых заказов и их идентификаторов.
-- [Бот-переводчик](https://github.com/exfador/translate-telegram-bot) — перевод и озвучивание текста в Telegram.
+- [Бот-переводчик](https://github.com/exfador/translate-telegram-bot) — перевод текста в Telegram с сохранением выбранного языка.
 
 </details>
 
