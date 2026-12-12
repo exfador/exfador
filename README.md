@@ -93,9 +93,13 @@ CXH FP проверяет подпись релиза перед установ�
 
 <p align="center">
   <strong>Нужен бот, плагин или интеграция?</strong><br>
-  <a href="https://t.me/exfador"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-napishi-exfador-8546.svg" alt="Напиши @exfador" align="absmiddle"></a> и расскажи, что сейчас делаешь вручную и что хочешь автоматизировать.
+  Расскажи, что сейчас делаешь вручную и что хочешь автоматизировать.
 </p>
 
 <p align="center">
-  <sub>UTC+3 · <a href="https://t.me/coxerhub"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-coxerhub-6f9a.svg" alt="COXERHUB" align="absmiddle"></a> · Партнёр — <a href="https://neversmm.com"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-neversmm-com-bee1.svg" alt="neversmm.com" align="absmiddle"></a></sub>
+  <a href="https://t.me/exfador"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-napishi-exfador-8546.svg" alt="Напиши @exfador" align="absmiddle"></a>
+</p>
+
+<p align="center">
+  UTC+3&nbsp;·&nbsp;<a href="https://t.me/coxerhub"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-coxerhub-6f9a.svg" alt="COXERHUB" align="absmiddle"></a>　Партнёр&nbsp;—&nbsp;<a href="https://neversmm.com"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-neversmm-com-bee1.svg" alt="neversmm.com" align="absmiddle"></a>
 </p>
