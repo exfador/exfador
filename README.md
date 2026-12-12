@@ -14,7 +14,9 @@
 
 ## COXERHUB
 
-Покупатель оплатил заказ на площадке. Бот присылает тебе уведомление в Telegram. Прямо в чате можно проверить оплату, выдать товар и ответить покупателю.
+Выбери площадку, чтобы перейти к установке и примерам.
+
+**[FunPay](https://github.com/exfador/cxh-fp)**　·　**[Playerok](https://github.com/exfador/playerok-api)**　·　**[Starvell](https://github.com/exfador/starvell_api)**　·　[Расширение для браузера](https://github.com/exfador/coxerhub-tools)
 
 ![Сетевое оборудование в серверной.](./assets/network-cxh.webp)
 
@@ -50,15 +52,19 @@ CXH FP проверяет подпись релиза перед установ�
 - **[Steam Guard Web](https://github.com/exfador/steam-desktop-authenticator-web)** — веб-интерфейс для Steam Guard на своём сервере.
 
 <details>
-<summary><strong>Небольшие боты и утилиты</strong></summary>
+<summary><strong>Ещё боты, плагины и примеры кода</strong></summary>
 
 - [Habr Freelance и Kwork](https://github.com/exfador/parser-freelance-habr-and-kwork) — уведомления о новых заказах в Telegram.
 - [Активные заказы FunPay](https://github.com/exfador/check_active_orders) — список открытых заказов и их идентификаторов.
 - [Бот-переводчик](https://github.com/exfador/translate-telegram-bot) — перевод текста в Telegram с сохранением выбранного языка.
+- [ID лотов](https://github.com/exfador/fpc_find_id_lots) — поиск по сохранённым подкатегориям FunPay.
+- [FreeKassa](https://github.com/exfador/freekassa) — пример проверки статуса заказа на Python.
+- [Бот для заявок](https://github.com/exfador/prof-bot) — запрос обратной связи через Telegram.
+- [Планировщик](https://github.com/exfador/reklama_bot_tg) — публикации в своих чатах по расписанию.
 
 </details>
 
-## С чем работаю
+## Инструменты
 
 **Боты и API**　`Python` `asyncio` `aiogram` `FastAPI` `Pydantic` `WebSocket`
 
