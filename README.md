@@ -101,5 +101,5 @@ CXH FP проверяет подпись релиза перед установ�
 </p>
 
 <p align="center">
-  UTC+3&nbsp;·&nbsp;<a href="https://t.me/coxerhub"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-coxerhub-6f9a.svg" alt="COXERHUB" align="absmiddle"></a>　Партнёр&nbsp;—&nbsp;<a href="https://neversmm.com"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-neversmm-com-bee1.svg" alt="neversmm.com" align="absmiddle"></a>
+  UTC+3&nbsp;·&nbsp;<a href="https://t.me/coxerhub"><img src="https://raw.githubusercontent.com/exfador/exfador/b1d9eb9efe112dee19326035ee62d0e062d17ce2/assets/buttons/text-coxerhub-6f9a.svg" alt="COXERHUB" align="absmiddle"></a>
 </p>
