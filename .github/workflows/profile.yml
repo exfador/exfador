@@ -101,7 +101,7 @@ jobs:
                  '<rect width="1050" height="267" fill="#111022" rx="20"/>',
                  '<path d="M344 22v47M705 22v47" stroke="#383453"/>',
                  '<g font-family="Arial, sans-serif" text-anchor="middle">']
-          for x,val,label,color in [(174,total,'ВКЛАДОВ ЗА ГОД','#ceff65'),(525,active,'АКТИВНЫХ ДНЕЙ','#c5b3ff'),(876,best,'РЕКОРД СЕРИИ В ДНЯХ','#8fdaff')]:
+          for x,val,label,color in [(174,total,'YEARLY CONTRIBUTIONS','#ceff65'),(525,active,'ACTIVE DAYS','#c5b3ff'),(876,best,'LONGEST STREAK (DAYS)','#8fdaff')]:
               svg.append(f'<text x="{x}" y="45" font-size="34" font-weight="bold" fill="{color}">{val}</text>')
               svg.append(f'<text x="{x}" y="68" font-size="14" letter-spacing="1.6" fill="#d5d3e6">{label}</text>')
           svg.append('</g>')
@@ -147,14 +147,14 @@ jobs:
                   for edge in languages['edges']:
                       counts[edge['node']['name']] += edge['size']
                   # Account for any languages beyond the first 100.
-                  counts['Другое'] += max(0, languages['totalSize'] - sum(e['size'] for e in languages['edges']))
+                  counts['Other'] += max(0, languages['totalSize'] - sum(e['size'] for e in languages['edges']))
           all_bytes = sum(counts.values())
           assert all_bytes > 0, 'No public language data'
-          counts.pop('Другое', None)
+          counts.pop('Other', None)
           items = counts.most_common(5)
           rest = all_bytes - sum(n for _, n in items)
           if rest:
-              items.append(('Другое', rest))
+              items.append(('Other', rest))
 
           def panel(height, title):
               return [f'<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="{height}" viewBox="0 0 1050 {height}" font-family="Arial, Helvetica, sans-serif">',
@@ -168,8 +168,8 @@ jobs:
               (temp / name).write_text('\n'.join(parts + ['</svg>']), encoding='utf-8')
 
           colors = ['#caff59','#ad90fe','#78d8ff','#ff997b','#f4c864','#77738f']
-          parts = panel(222, 'Языки программирования')
-          parts.append(label(1014,44,'По объёму кода в публичных репозиториях без форков',17,'#b3afcd','end'))
+          parts = panel(222, 'Top languages')
+          parts.append(label(1014,44,'By code size in public repositories, excluding forks',17,'#b3afcd','end'))
           parts.append('<clipPath id="bar"><rect x="36" y="74" width="978" height="19" rx="9.5"/></clipPath>')
           offset = 36
           for i,(language,n) in enumerate(items):
@@ -181,7 +181,7 @@ jobs:
               x,y = 43+(i%3)*339, 141+(i//3)*45
               parts.append(f'<circle cx="{x}" cy="{y-7}" r="7" fill="{color}"/>')
               parts.append(label(x+19,y,language,21,'#ebe9fa'))
-              pct = f'{100*fraction:.1f}'.replace('.',',')+'%' if fraction >= .0005 else '<0,1%'
+              pct = f'{100*fraction:.1f}%' if fraction >= .0005 else '<0.1%'
               parts.append(label(x+291,y,pct,21,color,'end',700))
           save('languages.svg', parts)
 
@@ -192,8 +192,8 @@ jobs:
           peak = max(value for _, value in recent)
           unit = 10 ** floor(log10(max(1,peak/4)))
           tick = max(1,ceil(peak/(4*unit))*unit)
-          parts = panel(292, 'Активность за 30 дней')
-          parts.append(label(1014,45,'Всего вкладов',18,'#c7c1df','end'))
+          parts = panel(292, 'Activity over the last 30 days')
+          parts.append(label(1014,45,'contributions',18,'#c7c1df','end'))
           parts.append(label(879,46,sum(value for _,value in recent),26,'#caff59','end',700))
           parts.append('<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#b690ff" stop-opacity=".58"/><stop offset="1" stop-color="#8767ea" stop-opacity=".08"/></linearGradient></defs>')
           for j in range(5):
@@ -207,9 +207,9 @@ jobs:
           for i,((day,value),(x,y)) in enumerate(zip(recent,points)):
               color = '#caff59' if value else '#76669e'
               radius = 5.2 if value else 3
-              parts.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}" stroke="#111022" stroke-width="1.5"><title>{day:%d.%m} · {value}</title></circle>')
+              parts.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}" stroke="#111022" stroke-width="1.5"><title>{day:%b %d} · {value}</title></circle>')
               if i in (0,5,10,15,20,25,29):
-                  parts.append(label(x,268,day.strftime('%d.%m'),17,'#c1bdd4','middle'))
+                  parts.append(label(x,268,day.strftime('%b %d'),17,'#c1bdd4','middle'))
               if value and value==peak and i==next(k for k,(_,v) in enumerate(recent) if v==peak):
                   parts.append(label(x,y-13,value,17,'#caff59','middle',700))
           save('trend.svg', parts)
@@ -217,32 +217,32 @@ jobs:
 
           # GitHub underlines text links. Render the captions as accessible image links.
           captions = [
-              'Скачать для Windows',
-              'Посмотреть интерфейс',
-              'Скачать бота',
-              'Установить на Ubuntu',
-              'Новости',
-              'Скачать расширение',
-              'Как установить',
-              'Установка',
-              'Код клиента',
+              'Download for Windows',
+              'View screenshot',
+              'Download bot',
+              'Install on Ubuntu',
+              'Updates',
+              'Download extension',
+              'Installation guide',
+              'Setup guide',
+              'Client source',
               'Windows',
               'Linux',
               'Docker',
-              'GPT для отзывов',
+              'GPT Review Replies',
               'Steam Guard Web',
-              'Активные заказы',
-              'Поиск ID лотов',
-              'Переводчик',
-              'Приём заявок',
-              'Планировщик',
+              'Active orders',
+              'Listing ID lookup',
+              'Translator',
+              'Request bot',
+              'Post scheduler',
               'Midasbuy API',
               'FreeKassa',
-              'Habr Freelance и Kwork',
+              'Habr Freelance and Kwork',
           ]
           (temp / 'links').mkdir(exist_ok=True)
           for i,caption in enumerate(captions,1):
-              width = 52+sum(5 if c in ' .ilIт' else 11 if c in 'ШЩМЖЮMW' else 8.6 for c in caption)
+              width = 52+sum(5 if c in ' .ilIt' else 11 if c in 'MW' else 8.6 for c in caption)
               w = round(width)
               save(f'links/b{i:02d}.svg', [
                   f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="30" viewBox="0 0 {w} 30">',
@@ -257,11 +257,11 @@ jobs:
           else
             git switch -c profile-activity
           fi
-          cp "$RUNNER_TEMP/activity.svg" activity.svg
-          cp "$RUNNER_TEMP/languages.svg" "$RUNNER_TEMP/trend.svg" .
-          mkdir -p links
-          cp "$RUNNER_TEMP"/links/b*.svg links/
-          git add -- activity.svg languages.svg trend.svg links/b*.svg
+          mkdir -p en/links
+          cp "$RUNNER_TEMP/activity.svg" en/activity.svg
+          cp "$RUNNER_TEMP/languages.svg" "$RUNNER_TEMP/trend.svg" en/
+          cp "$RUNNER_TEMP"/links/b*.svg en/links/
+          git add -- en/activity.svg en/languages.svg en/trend.svg en/links/b*.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile activity'
             git push origin HEAD:refs/heads/profile-activity
