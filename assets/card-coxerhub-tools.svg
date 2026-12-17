@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="138" viewBox="0 0 412 138">
+<rect x=".5" y=".5" width="411" height="137" rx="14" fill="#141328" stroke="#363253"/>
+<rect x="18" y="16" width="42" height="42" rx="11" fill="#aee1ff" opacity=".115"/>
+<g stroke="#aee1ff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path transform="translate(25 23) scale(.86)" d="M4 5H28V27H4ZM4 11H28M8 8H9M12 8H13M9 22V19M15 22V15M21 22V17"/>
+  <path d="M377 36L390 23M379 23H390V34"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="74" y="34" fill="#fafaff" font-size="21" font-weight="700">COXERHUB Tools</text>
+  <text x="75" y="54" fill="#aee1ff" font-size="13" letter-spacing="1.2">CHROME · FIREFOX</text>
+  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Массовая правка лотов FunPay,<tspan x="20" dy="23">аналитика продаж и экспорт в Excel.</tspan></text>
+</g>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="215" height="40" viewBox="0 0 215 40">
+<rect width="215" height="40" rx="9" fill="#caff54"/>
+<path d="M2 12L27 2L22 25L14 18L10 22V16L22 6L8 14Z" fill="none" stroke="#131226" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" transform="translate(13 9) scale(.74)"/>
+<text x="43" y="25.5" font-size="15" font-weight="bold" font-family="Arial, sans-serif" fill="#131226">Написать в Telegram</text>
+</svg>

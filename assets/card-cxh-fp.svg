@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="138" viewBox="0 0 412 138">
+<rect x=".5" y=".5" width="411" height="137" rx="14" fill="#141328" stroke="#363253"/>
+<rect x="18" y="16" width="42" height="42" rx="11" fill="#caff54" opacity=".115"/>
+<g stroke="#caff54" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path transform="translate(25 23) scale(.86)" d="M4 12Q4 10 6 10H26Q28 10 28 12V24Q28 26 26 26H6Q4 26 4 24ZM16 5V10M14 4H18M11 16V19M21 16V19M1 15V20M31 15V20"/>
+  <path d="M377 36L390 23M379 23H390V34"/>
+</g>
+<g font-family="Arial, Helvetica, sans-serif">
+  <text x="74" y="34" fill="#fafaff" font-size="21" font-weight="700">CXH FP</text>
+  <text x="75" y="54" fill="#caff54" font-size="13" letter-spacing="1.2">TELEGRAM</text>
+  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Бот для FunPay с автовыдачей,<tspan x="20" dy="23">управлением ценами и плагинами.</tspan></text>
+</g>
+</svg>
