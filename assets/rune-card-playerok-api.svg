@@ -8,6 +8,6 @@
 <g font-family="Arial, Helvetica, sans-serif">
   <text x="74" y="34" fill="#fafaff" font-size="21" font-weight="700">CXH Playerok</text>
   <text x="75" y="54" fill="#aee1ff" font-size="13" letter-spacing="1.2">PYTHON · WEBSOCKET</text>
-  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Уведомления о сделках, ответы в чате<tspan x="20" dy="23">и повторная публикация лотов.</tspan></text>
+  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Get order alerts, reply to buyers and<tspan x="20" dy="23">relist sold items on Playerok.</tspan></text>
 </g>
 </svg>

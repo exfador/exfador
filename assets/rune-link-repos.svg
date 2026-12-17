@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="151" height="40" viewBox="0 0 151 40">
-<rect width="151" height="40" rx="9" fill="#211d3d"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="40" viewBox="0 0 170 40">
+<rect width="170" height="40" rx="9" fill="#211d3d"/>
 <g transform="translate(11 8)"><g fill="none"><path d="M12 3V12V21M3 12H21ZM5 3H19C20.1046 3 21 3.89543 21 5V12V19C21 20.1046 20.1046 21 19 21H12H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3Z" fill="#ece9ff"/>
 <path d="M12 3V12V21M12 21H19C20.1046 21 21 20.1046 21 19V12M12 21H5C3.89543 21 3 20.1046 3 19V5C3 3.89543 3.89543 3 5 3H19C20.1046 3 21 3.89543 21 5V12M3 12H21" stroke="#af91ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g></g>
-<text x="43" y="25.5" font-size="15" font-weight="bold" font-family="Arial, sans-serif" fill="#ebeaff">Все проекты</text>
+<text x="43" y="25.5" font-size="15" font-weight="bold" font-family="Arial, sans-serif" fill="#ebeaff">All repositories</text>
 </svg>

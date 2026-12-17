@@ -8,6 +8,6 @@
 <g font-family="Arial, Helvetica, sans-serif">
   <text x="74" y="34" fill="#fafaff" font-size="21" font-weight="700">CXH FP</text>
   <text x="75" y="54" fill="#caff54" font-size="13" letter-spacing="1.2">TELEGRAM</text>
-  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Бот для FunPay с автовыдачей,<tspan x="20" dy="23">управлением ценами и плагинами.</tspan></text>
+  <text x="20" y="91" fill="#dad8ee" font-size="16.5">Automate delivery, adjust prices and run<tspan x="20" dy="23">Python plugins for FunPay from Telegram.</tspan></text>
 </g>
 </svg>
