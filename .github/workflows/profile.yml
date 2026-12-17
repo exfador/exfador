@@ -1,0 +1,130 @@
+name: Profile activity
+
+on:
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/profile.yml']
+
+permissions:
+  contents: write
+
+concurrency: profile-activity
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Fetch the public contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount weekday } }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/calendar.json"
+      - name: Draw the contribution snake and yearly stats
+        shell: python
+        run: |
+          import os, json, itertools, collections
+          from pathlib import Path
+
+          temp = Path(os.environ['RUNNER_TEMP'])
+          data = json.loads((temp / 'calendar.json').read_text())
+          weeks = data['data']['user']['contributionsCollection']['contributionCalendar']['weeks']
+          days = {(x,d['weekday']): d['contributionCount'] for x,w in enumerate(weeks) for d in w['contributionDays']}
+          assert len(days) >= 365, 'Incomplete contribution calendar'
+          total = sum(days.values())
+          active = sum(n > 0 for n in days.values())
+          best = max((len(list(group)) for ok,group in itertools.groupby(days.values(), bool) if ok), default=0)
+
+          # Route the snake to the nearest remaining contribution. The one-cell
+          # margin lets it turn even when most of the calendar is filled in.
+          start = (-1, 0)
+          path = [start]
+          eaten = {}
+          food = {p for p,n in days.items() if n}
+          def route(targets):
+              queue = collections.deque([(path[-1], [])])
+              seen = set(path[-5:])
+              while queue:
+                  (x,y),steps = queue.popleft()
+                  if (x,y) in targets:
+                      return steps
+                  for p in ((x+1,y),(x,y+1),(x-1,y),(x,y-1)):
+                      if p not in seen and -1 <= p[0] <= len(weeks) and -1 <= p[1] <= 7:
+                          seen.add(p)
+                          queue.append((p,steps+[p]))
+              x,y = path[-1]
+              return [min(targets, key=lambda p: abs(p[0]-x)+abs(p[1]-y))]
+          while food:
+              path.extend(route(food))
+              eaten[path[-1]] = len(path)-1
+              food.remove(path[-1])
+          path.extend(route({start}))
+          end = max(1,len(path)-1)
+          duration = max(14, round(end * 0.095))
+          pitch = 990 / len(weeks)
+          def pos(p):
+              return round(39+p[0]*pitch,2), 111+p[1]*18
+          def pct(i):
+              return round(3+89*i/end,3)
+
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="267" viewBox="0 0 1050 267">',
+                 '<rect width="1050" height="267" fill="#111022" rx="20"/>',
+                 '<path d="M344 22v47M705 22v47" stroke="#383453"/>',
+                 '<g font-family="Arial, sans-serif" text-anchor="middle">']
+          for x,val,label,color in [(174,total,'ВКЛАДОВ ЗА ГОД','#ceff65'),(525,active,'АКТИВНЫХ ДНЕЙ','#c5b3ff'),(876,best,'РЕКОРД СЕРИИ В ДНЯХ','#8fdaff')]:
+              svg.append(f'<text x="{x}" y="45" font-size="34" font-weight="bold" fill="{color}">{val}</text>')
+              svg.append(f'<text x="{x}" y="68" font-size="14" letter-spacing="1.6" fill="#d5d3e6">{label}</text>')
+          svg.append('</g>')
+          colors = ['#282641','#534385','#805ad2','#ae8afa','#e1cbff']
+          styles = []
+          maximum = max(days.values()) or 1
+          for i,(p,n) in enumerate(days.items()):
+              x,y = pos(p)
+              color = colors[0 if not n else 1+round(3*(n/maximum)**0.5)]
+              svg.append(f'<rect id="c{i}" x="{x}" y="{y}" width="14" height="14" rx="3.5" fill="{color}"/>')
+              if n:
+                  t = pct(eaten[p])
+                  styles.append(f'@keyframes eat{i}{{0%,{t}%{{fill:{color}}}{t+.01}%,94%{{fill:{colors[0]}}}99%,100%{{fill:{color}}}}}#c{i}{{animation:eat{i} {duration}s infinite}}')
+          if eaten:
+              frames = []
+              for i,p in enumerate(path):
+                  x,y = pos(p)
+                  frames.append(f'{pct(i)}%{{transform:translate({x}px,{y}px)}}')
+              styles.append('@keyframes move{0%,100%{transform:translate(20px,111px)}'+''.join(frames)+'}')
+              styles.append('@keyframes appear{0%,1%,97%,100%{opacity:0}3%,93%{opacity:1}}')
+              svg.append('<g fill="#ccff54" opacity="0" class="snake">')
+              styles.append(f'.snake{{animation:appear {duration}s linear infinite}}')
+              for i in reversed(range(6)):
+                  pad = i*0.68
+                  svg.append(f'<rect class="s{i}" x="{pad}" y="{pad}" width="{14-2*pad}" height="{14-2*pad}" rx="4" opacity="{1-i*.11}"/>')
+                  styles.append(f'.s{i}{{animation:move {duration}s {i*duration*.89/end:.4f}s linear infinite}}')
+              svg.append('</g>')
+          svg.append('<style>@media (prefers-reduced-motion: no-preference){'+''.join(styles)+'}</style></svg>')
+          (temp / 'activity.svg').write_text('\n'.join(svg))
+      - name: Publish only the SVG on the profile-activity branch
+        run: |
+          if git ls-remote --exit-code origin refs/heads/profile-activity; then
+            git fetch --depth=1 origin refs/heads/profile-activity
+            git switch -c profile-activity FETCH_HEAD
+          else
+            git switch -c profile-activity
+          fi
+          cp "$RUNNER_TEMP/activity.svg" activity.svg
+          git add -- activity.svg
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile activity'
+            git push origin HEAD:refs/heads/profile-activity
+          fi
