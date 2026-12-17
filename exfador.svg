@@ -347,5 +347,40 @@
   <path transform="translate(16 0)" d="M550 26H577V42Q585 23 610 25V53Q578 49 578 77V114H550Z"/>
   <path fill="#caff54" transform="translate(19 0)" d="M604 96H661V114H604Z"/>
 </g>
-<text x="68" y="298" font-family="Consolas, monospace" xml:space="preserve" font-size="24" letter-spacing="2.6" fill="#e2deff">PYTHON<tspan dx="16" fill="#b694ff">/ </tspan>TELEGRAM<tspan dx="16" fill="#b694ff">/ </tspan>API</text>
+<!-- Typewriter -->
+<g transform="translate(68 298)" font-family="Consolas, monospace" font-size="26" letter-spacing="1.2" fill="#e1dcff">
+<clipPath id="clip0"><rect class="mask0" x="0" y="-32" width="391" height="42"/></clipPath>
+<g class="line0" opacity="1"><text textLength="391" lengthAdjust="spacingAndGlyphs" clip-path="url(#clip0)">PYTHON / TELEGRAM / API</text><rect class="cursor0" width="3" height="27" y="-22" fill="#caff54" transform="translate(394 0)"/></g>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .line0 {opacity:0;animation:showLine 15s 0s infinite}
+  .mask0 {animation:mask0 15s 0s steps(23) infinite}
+  .cursor0 {animation:cursor0 15s 0s steps(23) infinite}
+}
+@keyframes mask0 {0%,32%,100%{width:0px} 11%,26%{width:391px}}
+@keyframes cursor0 {0%,32%,100%{transform:translateX(3px)} 11%,26%{transform:translateX(394px)}}
+</style>
+<clipPath id="clip1"><rect class="mask1" x="0" y="-32" width="357" height="42"/></clipPath>
+<g class="line1" opacity="0"><text textLength="357" lengthAdjust="spacingAndGlyphs" clip-path="url(#clip1)">BOTS / PLUGINS / APPS</text><rect class="cursor1" width="3" height="27" y="-22" fill="#caff54" transform="translate(360 0)"/></g>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .line1 {opacity:0;animation:showLine 15s 5s infinite}
+  .mask1 {animation:mask1 15s 5s steps(21) infinite}
+  .cursor1 {animation:cursor1 15s 5s steps(21) infinite}
+}
+@keyframes mask1 {0%,32%,100%{width:0px} 11%,26%{width:357px}}
+@keyframes cursor1 {0%,32%,100%{transform:translateX(3px)} 11%,26%{transform:translateX(360px)}}
+</style>
+<clipPath id="clip2"><rect class="mask2" x="0" y="-32" width="289" height="42"/></clipPath>
+<g class="line2" opacity="0"><text textLength="289" lengthAdjust="spacingAndGlyphs" clip-path="url(#clip2)">FASTAPI / ASYNCIO</text><rect class="cursor2" width="3" height="27" y="-22" fill="#caff54" transform="translate(292 0)"/></g>
+<style>
+@media (prefers-reduced-motion:no-preference) {
+  .line2 {opacity:0;animation:showLine 15s 10s infinite}
+  .mask2 {animation:mask2 15s 10s steps(17) infinite}
+  .cursor2 {animation:cursor2 15s 10s steps(17) infinite}
+}
+@keyframes mask2 {0%,32%,100%{width:0px} 11%,26%{width:289px}}
+@keyframes cursor2 {0%,32%,100%{transform:translateX(3px)} 11%,26%{transform:translateX(292px)}}
+</style>
+<style>@keyframes showLine {0%,33.32%{opacity:1}33.33%,100%{opacity:0}}</style></g>
 </svg>
