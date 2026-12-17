@@ -11,18 +11,18 @@
 ### Мои проекты
 
 <p align="center">
-  <a href="https://github.com/exfador/cxh-fp-desktop"><img width="410" src="./assets/rune-card-cxh-fp-desktop.svg" alt="CXH FP Desktop · Windows x64 — Заказы FunPay, переписка и склад в одном окне на компьютере."></a> &nbsp;
-  <a href="https://github.com/exfador/cxh-fp"><img width="410" src="./assets/rune-card-cxh-fp.svg" alt="CXH FP · Telegram — Бот для FunPay с автовыдачей, управлением ценами и плагинами."></a>
+  <a href="https://github.com/exfador/cxh-fp-desktop"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-cxh-fp-desktop.svg" alt="CXH FP Desktop · Windows x64 — Заказы FunPay, переписка и склад в одном окне на компьютере."></a> &nbsp;
+  <a href="https://github.com/exfador/cxh-fp"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-cxh-fp.svg" alt="CXH FP · Telegram — Бот для FunPay с автовыдачей, управлением ценами и плагинами."></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/exfador/coxerhub-tools"><img width="410" src="./assets/rune-card-coxerhub-tools.svg" alt="COXERHUB Tools · Chrome · Firefox — Массовая правка лотов FunPay, аналитика продаж и экспорт в Excel."></a> &nbsp;
-  <a href="https://github.com/exfador/playerok-api"><img width="410" src="./assets/rune-card-playerok-api.svg" alt="CXH Playerok · Python · WebSocket — Уведомления о сделках, ответы в чате и повторная публикация лотов."></a>
+  <a href="https://github.com/exfador/coxerhub-tools"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-coxerhub-tools.svg" alt="COXERHUB Tools · Chrome · Firefox — Массовая правка лотов FunPay, аналитика продаж и экспорт в Excel."></a> &nbsp;
+  <a href="https://github.com/exfador/playerok-api"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-playerok-api.svg" alt="CXH Playerok · Python · WebSocket — Уведомления о сделках, ответы в чате и повторная публикация лотов."></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/exfador/starvell_api"><img width="410" src="./assets/rune-card-starvell_api.svg" alt="Starvell Bot · Telegram · Seller API — Статистика продаж, баланс и отзывы на Starvell прямо в Telegram."></a> &nbsp;
-  <a href="https://github.com/exfador/TG-MARKET-BOT"><img width="410" src="./assets/rune-card-TG-MARKET-BOT.svg" alt="Telegram Gifts · Telegram Stars — Каталог подарков и поиск предложений на вторичном рынке."></a>
+  <a href="https://github.com/exfador/starvell_api"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-starvell_api.svg" alt="Starvell Bot · Telegram · Seller API — Статистика продаж, баланс и отзывы на Starvell прямо в Telegram."></a> &nbsp;
+  <a href="https://github.com/exfador/TG-MARKET-BOT"><img width="410" src="https://raw.githubusercontent.com/exfador/exfador/cb5d7e5a9c4f5be89bbe1947598bb23b2989e01e/assets/rune-card-TG-MARKET-BOT.svg" alt="Telegram Gifts · Telegram Stars — Каталог подарков и поиск предложений на вторичном рынке."></a>
 </p>
 
 <details>
