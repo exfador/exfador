@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="30" viewBox="0 0 144 30">
+<rect width="144" height="30" rx="8" fill="#211d3d"/>
+<text x="12" y="20" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#f3f1ff">Download bot</text>
+<path transform="translate(122 10)" d="M1 9L9 1M2 1H9V8" fill="none" stroke="#caff59" stroke-width="1.7" stroke-linecap="round"/>
+</svg>
