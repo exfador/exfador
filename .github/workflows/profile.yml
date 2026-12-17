@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - name: Fetch the public contribution calendar
+      - name: Fetch public contributions and repository languages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -33,7 +33,24 @@ jobs:
                 }
               }
             }' > "$RUNNER_TEMP/calendar.json"
-      - name: Draw the contribution snake and yearly stats
+          gh api graphql --paginate --slurp -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!, $endCursor: String) {
+              user(login: $login) {
+                repositories(first: 50, after: $endCursor, privacy: PUBLIC, isFork: false) {
+                  pageInfo { hasNextPage endCursor }
+                  nodes {
+                    owner { login }
+                    isFork
+                    isPrivate
+                    languages(first: 100, orderBy: {field: SIZE, direction: DESC}) {
+                      totalSize
+                      edges { size node { name } }
+                    }
+                  }
+                }
+              }
+            }' > "$RUNNER_TEMP/languages.json"
+      - name: Draw the contribution snake, stats and links
         shell: python
         run: |
           import os, json, itertools, collections
@@ -114,7 +131,125 @@ jobs:
               svg.append('</g>')
           svg.append('<style>@media (prefers-reduced-motion: no-preference){'+''.join(styles)+'}</style></svg>')
           (temp / 'activity.svg').write_text('\n'.join(svg))
-      - name: Publish only the SVG on the profile-activity branch
+
+          from datetime import date
+          from html import escape
+          from math import ceil, floor, log10
+
+          # Public, non-fork repositories only. GitHub Linguist reports language sizes in bytes.
+          counts = collections.Counter()
+          pages = json.loads((temp / 'languages.json').read_text())
+          for page in pages:
+              for repo in page['data']['user']['repositories']['nodes']:
+                  if repo['isFork'] or repo['isPrivate'] or repo['owner']['login'].lower() != os.environ['GITHUB_REPOSITORY_OWNER'].lower():
+                      continue
+                  languages = repo['languages']
+                  for edge in languages['edges']:
+                      counts[edge['node']['name']] += edge['size']
+                  # Account for any languages beyond the first 100.
+                  counts['Другое'] += max(0, languages['totalSize'] - sum(e['size'] for e in languages['edges']))
+          all_bytes = sum(counts.values())
+          assert all_bytes > 0, 'No public language data'
+          counts.pop('Другое', None)
+          items = counts.most_common(5)
+          rest = all_bytes - sum(n for _, n in items)
+          if rest:
+              items.append(('Другое', rest))
+
+          def panel(height, title):
+              return [f'<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="{height}" viewBox="0 0 1050 {height}" font-family="Arial, Helvetica, sans-serif">',
+                      f'<title>{title}</title><rect width="1050" height="{height}" rx="20" fill="#111022"/>',
+                      f'<text x="36" y="46" font-weight="700" font-size="26" fill="#fbfaff">{title}</text>']
+
+          def label(x, y, value, size=18, color='#cecbe2', align='start', weight=400):
+              return f'<text x="{x}" y="{y}" text-anchor="{align}" font-size="{size}" fill="{color}" font-weight="{weight}">{escape(str(value))}</text>'
+
+          def save(name, parts):
+              (temp / name).write_text('\n'.join(parts + ['</svg>']), encoding='utf-8')
+
+          colors = ['#caff59','#ad90fe','#78d8ff','#ff997b','#f4c864','#77738f']
+          parts = panel(222, 'Языки программирования')
+          parts.append(label(1014,44,'По объёму кода в публичных репозиториях без форков',17,'#b3afcd','end'))
+          parts.append('<clipPath id="bar"><rect x="36" y="74" width="978" height="19" rx="9.5"/></clipPath>')
+          offset = 36
+          for i,(language,n) in enumerate(items):
+              color = colors[i]
+              fraction = n / all_bytes
+              width = 978 * fraction
+              parts.append(f'<rect clip-path="url(#bar)" x="{offset:.3f}" y="74" width="{width:.3f}" height="19" fill="{color}"/>')
+              offset += width
+              x,y = 43+(i%3)*339, 141+(i//3)*45
+              parts.append(f'<circle cx="{x}" cy="{y-7}" r="7" fill="{color}"/>')
+              parts.append(label(x+19,y,language,21,'#ebe9fa'))
+              pct = f'{100*fraction:.1f}'.replace('.',',')+'%' if fraction >= .0005 else '<0,1%'
+              parts.append(label(x+291,y,pct,21,color,'end',700))
+          save('languages.svg', parts)
+
+          # Thirty calendar days, including days with no contributions.
+          calendar = sorted((date.fromisoformat(d['date']),d['contributionCount']) for week in weeks for d in week['contributionDays'])
+          recent = calendar[-30:]
+          assert (recent[-1][0]-recent[0][0]).days == 29
+          peak = max(value for _, value in recent)
+          unit = 10 ** floor(log10(max(1,peak/4)))
+          tick = max(1,ceil(peak/(4*unit))*unit)
+          parts = panel(292, 'Активность за 30 дней')
+          parts.append(label(1014,45,'Всего вкладов',18,'#c7c1df','end'))
+          parts.append(label(879,46,sum(value for _,value in recent),26,'#caff59','end',700))
+          parts.append('<defs><linearGradient id="area" x2="0" y2="1"><stop stop-color="#b690ff" stop-opacity=".58"/><stop offset="1" stop-color="#8767ea" stop-opacity=".08"/></linearGradient></defs>')
+          for j in range(5):
+              y = 233-37*j
+              parts.append(f'<path d="M75 {y}H998" fill="none" stroke="#36344e" stroke-dasharray="4 5"/>')
+              parts.append(label(61,y+6,j*tick,16,'#bdb7d4','end'))
+          points = [(round(75+923*i/29,2),round(233-148*value/(tick*4),2)) for i,(_,value) in enumerate(recent)]
+          line = 'M'+' '.join(f'{x} {y}' for x,y in points)
+          parts.append(f'<path d="{line}V233H75Z" fill="url(#area)"/>')
+          parts.append(f'<path d="{line}" fill="none" stroke="#b99bff" stroke-width="3.5" stroke-linejoin="round"/>')
+          for i,((day,value),(x,y)) in enumerate(zip(recent,points)):
+              color = '#caff59' if value else '#76669e'
+              radius = 5.2 if value else 3
+              parts.append(f'<circle cx="{x}" cy="{y}" r="{radius}" fill="{color}" stroke="#111022" stroke-width="1.5"><title>{day:%d.%m} · {value}</title></circle>')
+              if i in (0,5,10,15,20,25,29):
+                  parts.append(label(x,268,day.strftime('%d.%m'),17,'#c1bdd4','middle'))
+              if value and value==peak and i==next(k for k,(_,v) in enumerate(recent) if v==peak):
+                  parts.append(label(x,y-13,value,17,'#caff59','middle',700))
+          save('trend.svg', parts)
+
+
+          # GitHub underlines text links. Render the captions as accessible image links.
+          captions = [
+              'Скачать для Windows',
+              'Посмотреть интерфейс',
+              'Скачать бота',
+              'Установить на Ubuntu',
+              'Новости',
+              'Скачать расширение',
+              'Как установить',
+              'Установка',
+              'Код клиента',
+              'Windows',
+              'Linux',
+              'Docker',
+              'GPT для отзывов',
+              'Steam Guard Web',
+              'Активные заказы',
+              'Поиск ID лотов',
+              'Переводчик',
+              'Приём заявок',
+              'Планировщик',
+              'Midasbuy API',
+              'FreeKassa',
+              'Habr Freelance и Kwork',
+          ]
+          (temp / 'links').mkdir(exist_ok=True)
+          for i,caption in enumerate(captions,1):
+              width = 52+sum(5 if c in ' .ilIт' else 11 if c in 'ШЩМЖЮMW' else 8.6 for c in caption)
+              w = round(width)
+              save(f'links/b{i:02d}.svg', [
+                  f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="30" viewBox="0 0 {w} 30">',
+                  f'<rect width="{w}" height="30" rx="8" fill="#211d3d"/>',
+                  f'<text x="12" y="20" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#f3f1ff">{escape(caption)}</text>',
+                  f'<path transform="translate({w-22} 10)" d="M1 9L9 1M2 1H9V8" fill="none" stroke="#caff59" stroke-width="1.7" stroke-linecap="round"/>'])
+      - name: Publish SVG files on the profile-activity branch
         run: |
           if git ls-remote --exit-code origin refs/heads/profile-activity; then
             git fetch --depth=1 origin refs/heads/profile-activity
@@ -123,7 +258,10 @@ jobs:
             git switch -c profile-activity
           fi
           cp "$RUNNER_TEMP/activity.svg" activity.svg
-          git add -- activity.svg
+          cp "$RUNNER_TEMP/languages.svg" "$RUNNER_TEMP/trend.svg" .
+          mkdir -p links
+          cp "$RUNNER_TEMP"/links/b*.svg links/
+          git add -- activity.svg languages.svg trend.svg links/b*.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile activity'
             git push origin HEAD:refs/heads/profile-activity
