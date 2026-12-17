@@ -1,4 +1,3 @@
-<img src="https://raw.githubusercontent.com/exfador/exfador/93b7bbedf893131adf7b644e9f637a739fd9862b/exfador.svg" width="100%" alt="exfador — COXERHUB · Python, Telegram, API">
 
 <p align="center">
   <a href="https://t.me/exfador"><img src="./assets/link-telegram.svg" height="40" alt="Написать в Telegram"></a>
