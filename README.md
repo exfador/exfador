@@ -28,11 +28,11 @@
 <details>
 <summary><strong>Downloads and setup</strong></summary>
 
-- **CXH FP Desktop** — [Download for Windows](https://github.com/exfador/cxh-fp-desktop/releases/latest) · [View screenshot](https://github.com/exfador/cxh-fp-desktop/blob/main/desktop/screens/overview.png)
-- **CXH FP** — [Download bot](https://github.com/exfador/cxh-fp/releases) · [Install on Ubuntu](https://github.com/exfador/install-cxh-fp) · [Updates](https://t.me/funpay_coxerhub)
-- **COXERHUB Tools** — [Download extension](https://github.com/exfador/coxerhub-tools/releases/latest) · [Installation guide](https://github.com/exfador/coxerhub-tools#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0)
-- **Playerok** — [Setup guide](https://github.com/exfador/playerok-api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0) · [Client source](https://github.com/exfador/playerok-api/tree/main/pok) · [Updates](https://t.me/coxerhub_playerok)
-- **Starvell** — [Windows](https://github.com/exfador/starvell_api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-windows) · [Linux](https://github.com/exfador/starvell_api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-linux-ubuntu--debian) · [Docker](https://github.com/exfador/starvell_api#docker) · [Updates](https://t.me/starvellapi)
+- **CXH FP Desktop** — [<kbd>Download for Windows</kbd>](https://github.com/exfador/cxh-fp-desktop/releases/latest) · [<kbd>View screenshot</kbd>](https://github.com/exfador/cxh-fp-desktop/blob/main/desktop/screens/overview.png)
+- **CXH FP** — [<kbd>Download bot</kbd>](https://github.com/exfador/cxh-fp/releases) · [<kbd>Install on Ubuntu</kbd>](https://github.com/exfador/install-cxh-fp) · [<kbd>Updates</kbd>](https://t.me/funpay_coxerhub)
+- **COXERHUB Tools** — [<kbd>Download extension</kbd>](https://github.com/exfador/coxerhub-tools/releases/latest) · [<kbd>Installation guide</kbd>](https://github.com/exfador/coxerhub-tools#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0)
+- **Playerok** — [<kbd>Setup guide</kbd>](https://github.com/exfador/playerok-api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0) · [<kbd>Client source</kbd>](https://github.com/exfador/playerok-api/tree/main/pok) · [<kbd>Updates</kbd>](https://t.me/coxerhub_playerok)
+- **Starvell** — [<kbd>Windows</kbd>](https://github.com/exfador/starvell_api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-windows) · [<kbd>Linux</kbd>](https://github.com/exfador/starvell_api#%D1%83%D1%81%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BA%D0%B0-%D0%BD%D0%B0-linux-ubuntu--debian) · [<kbd>Docker</kbd>](https://github.com/exfador/starvell_api#docker) · [<kbd>Updates</kbd>](https://t.me/starvellapi)
 
 Starvell Bot uses the Seller API for read-only access. Switch to session mode to reply to buyers and manage orders.
 
@@ -41,11 +41,11 @@ Starvell Bot uses the Seller API for read-only access. Switch to session mode to
 <details>
 <summary><strong>More projects and code samples</strong></summary>
 
-- [GPT Review Replies](https://github.com/exfador/fpc-g4f) — a FunPay Cardinal plugin that drafts replies using the buyer’s review and order details.
-- [Steam Guard Web](https://github.com/exfador/steam-desktop-authenticator-web) — a self-hosted web interface for Steam Guard.
-- **FunPay** — [Active orders](https://github.com/exfador/check_active_orders) · [Listing ID lookup](https://github.com/exfador/fpc_find_id_lots)
-- **Telegram** — [Translator](https://github.com/exfador/translate-telegram-bot) · [Request bot](https://github.com/exfador/prof-bot) · [Post scheduler](https://github.com/exfador/reklama_bot_tg)
-- **Integrations** — [Midasbuy API](https://github.com/exfador/midasbuy-api) · [FreeKassa](https://github.com/exfador/freekassa) · [Habr Freelance and Kwork](https://github.com/exfador/parser-freelance-habr-and-kwork)
+- [<kbd>GPT Review Replies</kbd>](https://github.com/exfador/fpc-g4f) — a FunPay Cardinal plugin that drafts replies using the buyer’s review and order details.
+- [<kbd>Steam Guard Web</kbd>](https://github.com/exfador/steam-desktop-authenticator-web) — a self-hosted web interface for Steam Guard.
+- **FunPay** — [<kbd>Active orders</kbd>](https://github.com/exfador/check_active_orders) · [<kbd>Listing ID lookup</kbd>](https://github.com/exfador/fpc_find_id_lots)
+- **Telegram** — [<kbd>Translator</kbd>](https://github.com/exfador/translate-telegram-bot) · [<kbd>Request bot</kbd>](https://github.com/exfador/prof-bot) · [<kbd>Post scheduler</kbd>](https://github.com/exfador/reklama_bot_tg)
+- **Integrations** — [<kbd>Midasbuy API</kbd>](https://github.com/exfador/midasbuy-api) · [<kbd>FreeKassa</kbd>](https://github.com/exfador/freekassa) · [<kbd>Habr Freelance and Kwork</kbd>](https://github.com/exfador/parser-freelance-habr-and-kwork)
 
 </details>
 
