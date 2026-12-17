@@ -50,7 +50,7 @@ jobs:
                 }
               }
             }' > "$RUNNER_TEMP/languages.json"
-      - name: Draw the contribution snake, stats and links
+      - name: Draw the contribution snake and stats
         shell: python
         run: |
           import os, json, itertools, collections
@@ -213,42 +213,6 @@ jobs:
               if value and value==peak and i==next(k for k,(_,v) in enumerate(recent) if v==peak):
                   parts.append(label(x,y-13,value,17,'#caff59','middle',700))
           save('trend.svg', parts)
-
-
-          # GitHub underlines text links. Render the captions as accessible image links.
-          captions = [
-              'Download for Windows',
-              'View screenshot',
-              'Download bot',
-              'Install on Ubuntu',
-              'Updates',
-              'Download extension',
-              'Installation guide',
-              'Setup guide',
-              'Client source',
-              'Windows',
-              'Linux',
-              'Docker',
-              'GPT Review Replies',
-              'Steam Guard Web',
-              'Active orders',
-              'Listing ID lookup',
-              'Translator',
-              'Request bot',
-              'Post scheduler',
-              'Midasbuy API',
-              'FreeKassa',
-              'Habr Freelance and Kwork',
-          ]
-          (temp / 'links').mkdir(exist_ok=True)
-          for i,caption in enumerate(captions,1):
-              width = 52+sum(5 if c in ' .ilIt' else 11 if c in 'MW' else 8.6 for c in caption)
-              w = round(width)
-              save(f'links/b{i:02d}.svg', [
-                  f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="30" viewBox="0 0 {w} 30">',
-                  f'<rect width="{w}" height="30" rx="8" fill="#211d3d"/>',
-                  f'<text x="12" y="20" font-size="14" font-family="Arial, Helvetica, sans-serif" font-weight="600" fill="#f3f1ff">{escape(caption)}</text>',
-                  f'<path transform="translate({w-22} 10)" d="M1 9L9 1M2 1H9V8" fill="none" stroke="#caff59" stroke-width="1.7" stroke-linecap="round"/>'])
       - name: Publish SVG files on the profile-activity branch
         run: |
           if git ls-remote --exit-code origin refs/heads/profile-activity; then
@@ -257,11 +221,10 @@ jobs:
           else
             git switch -c profile-activity
           fi
-          mkdir -p en/links
+          mkdir -p en
           cp "$RUNNER_TEMP/activity.svg" en/activity.svg
           cp "$RUNNER_TEMP/languages.svg" "$RUNNER_TEMP/trend.svg" en/
-          cp "$RUNNER_TEMP"/links/b*.svg en/links/
-          git add -- en/activity.svg en/languages.svg en/trend.svg en/links/b*.svg
+          git add -- en/activity.svg en/languages.svg en/trend.svg
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh profile activity'
             git push origin HEAD:refs/heads/profile-activity
