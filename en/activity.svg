@@ -375,6 +375,7 @@
 <rect id="c363" x="991.64" y="219" width="14" height="14" rx="3.5" fill="#282641"/>
 <rect id="c364" x="1010.32" y="111" width="14" height="14" rx="3.5" fill="#282641"/>
 <rect id="c365" x="1010.32" y="129" width="14" height="14" rx="3.5" fill="#282641"/>
+<rect id="c366" x="1010.32" y="147" width="14" height="14" rx="3.5" fill="#282641"/>
 <g fill="#ccff54" opacity="0" class="snake">
 <rect class="s5" x="3.4000000000000004" y="3.4000000000000004" width="7.199999999999999" height="7.199999999999999" rx="4" opacity="0.44999999999999996"/>
 <rect class="s4" x="2.72" y="2.72" width="8.559999999999999" height="8.559999999999999" rx="4" opacity="0.56"/>
